@@ -30,6 +30,11 @@ COPY lambda_function.rb /var/task
 COPY .bundle/config /var/task/.bundle/config
 RUN bundle install
 
+RUN dnf -y remove \
+      gcc make git gcc-plugin-annobin annobin-plugin-gcc perl-Git glibc-devel libxcrypt-devel kernel6.18-headers && \
+    dnf clean all
+
+
 # This structure assumes the following:
 #   lambda_function.rb contains a module name LambdaFunctions which contains a class Handler
 # That class conforms to the method signature expected for a Lambda.
